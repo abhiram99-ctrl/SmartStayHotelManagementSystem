@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+        <!DOCTYPE hibernate-configuration PUBLIC
+                "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+                "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+
+    <session-factory>
+
+        <!-- DATABASE CONNECTION -->
+
+        <property name="hibernate.connection.driver_class">
+            com.mysql.cj.jdbc.Driver
+        </property>
+
+        <property name="hibernate.connection.url">
+            jdbc:mysql://localhost:3306/hotel_management
+        </property>
+
+        <property name="hibernate.connection.username">
+            root
+        </property>
+
+        <property name="hibernate.connection.password">
+            root
+        </property>
+
+        <!-- HIBERNATE DIALECT -->
+
+        <property name="hibernate.dialect">
+            org.hibernate.dialect.MySQLDialect
+        </property>
+
+        <!-- AUTO TABLE CREATION -->
+
+        <property name="hibernate.hbm2ddl.auto">
+            update
+        </property>
+
+        <!-- SHOW SQL -->
+
+        <property name="hibernate.show_sql">
+            false
+        </property>
+
+        <!-- FORMAT SQL -->
+
+        <property name="hibernate.format_sql">
+            true
+        </property>
+
+        <!-- ENTITY MAPPINGS -->
+
+        <mapping class="com.hotelmanagement.entity.User"/>
+
+        <mapping class="com.hotelmanagement.entity.Room"/>
+
+        <mapping class="com.hotelmanagement.entity.Booking"/>
+
+        <mapping class="com.hotelmanagement.entity.Payment"/>
+
+        <mapping class="com.hotelmanagement.entity.FoodItem"/>
+
+        <mapping class="com.hotelmanagement.entity.FoodOrder"/>
+
+        <mapping class="com.hotelmanagement.entity.Feedback"/>
+
+        <mapping class="com.hotelmanagement.entity.ServiceRequest"/>
+
+        <mapping class="com.hotelmanagement.entity.WaitingList"/>
+
+        <mapping class="com.hotelmanagement.entity.Loyalty"/>
+
+        <mapping class="com.hotelmanagement.entity.AuditLog"/>
+
+
+    </session-factory>
+
+</hibernate-configuration>
