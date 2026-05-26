@@ -8,37 +8,10 @@ public class UserController {
     private final UserService userService =
             new UserService();
 
-    // REGISTER CUSTOMER
-    public void registerCustomer(
-
-            String name,
-            String email,
-            String password,
-            String phone
+    // REGISTER USER
+    public void registerUser(
+            User user
     ) {
-
-        User user =
-                new User();
-
-        user.setName(
-                name
-        );
-
-        user.setEmail(
-                email
-        );
-
-        user.setPassword(
-                password
-        );
-
-        user.setPhone(
-                phone
-        );
-
-        user.setRole(
-                "CUSTOMER"
-        );
 
         userService.registerUser(
                 user

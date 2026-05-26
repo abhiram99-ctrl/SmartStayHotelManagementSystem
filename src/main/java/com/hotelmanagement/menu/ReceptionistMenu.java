@@ -3,6 +3,8 @@ package com.hotelmanagement.menu;
 import com.hotelmanagement.controller.BookingController;
 import com.hotelmanagement.controller.RoomController;
 
+import com.hotelmanagement.service.ServiceRequestService;
+
 import java.util.Scanner;
 
 public class ReceptionistMenu {
@@ -15,6 +17,10 @@ public class ReceptionistMenu {
 
     private final RoomController roomController =
             new RoomController();
+
+    private final ServiceRequestService
+            requestService =
+            new ServiceRequestService();
 
     // DISPLAY RECEPTIONIST MENU
     public void displayMenu() {
@@ -38,7 +44,11 @@ public class ReceptionistMenu {
             );
 
             System.out.println(
-                    "4. Logout"
+                    "4. View Service Requests"
+            );
+
+            System.out.println(
+                    "5. Logout"
             );
 
             System.out.print(
@@ -89,8 +99,14 @@ public class ReceptionistMenu {
                     );
                 }
 
-                // LOGOUT
+                // VIEW SERVICE REQUESTS
                 case 4 -> {
+
+                    requestService.viewRequests();
+                }
+
+                // LOGOUT
+                case 5 -> {
 
                     System.out.println(
                             "\nReceptionist Logout Successful"

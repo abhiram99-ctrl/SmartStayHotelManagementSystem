@@ -73,6 +73,94 @@ public class FoodService {
         }
     }
 
+    // ORDER FOOD
+    public void orderFood(
+
+            int foodId,
+
+            int quantity,
+
+            String customerEmail
+    ) {
+
+        // GET FOOD ITEM
+        FoodItem item =
+                foodItemDAO.getFoodById(
+                        foodId
+                );
+
+        // FOOD NOT FOUND
+        if (item == null) {
+
+            System.out.println(
+                    "\nFood Item Not Found"
+            );
+
+            return;
+        }
+
+        // INVALID QUANTITY
+        if (quantity <= 0) {
+
+            System.out.println(
+                    "\nInvalid Quantity"
+            );
+
+            return;
+        }
+
+        // CALCULATE TOTAL BILL
+        double totalAmount =
+                item.getPrice() * quantity;
+
+        System.out.println(
+                "\n===== FOOD BILL ====="
+        );
+
+        System.out.println(
+                "Item Name : "
+                        + item.getItemName()
+        );
+
+        System.out.println(
+                "Quantity : "
+                        + quantity
+        );
+
+        System.out.println(
+                "Total Bill : ₹"
+                        + totalAmount
+        );
+
+        // SEND FOOD BILL EMAIL
+        EmailService emailService =
+                new EmailService();
+
+        emailService.sendEmail(
+
+                customerEmail,
+
+                "SmartStay Food Bill",
+
+                "Dear Customer,\n\n"
+
+                        + "Food Item : "
+                        + item.getItemName()
+
+                        + "\nQuantity : "
+                        + quantity
+
+                        + "\nTotal Bill : ₹"
+                        + totalAmount
+
+                        + "\n\nThank You For Ordering Food."
+        );
+
+        System.out.println(
+                "\nFood Bill Sent To Email Successfully"
+        );
+    }
+
     // UPDATE FOOD ITEM
     public void updateFoodItem(
             FoodItem foodItem

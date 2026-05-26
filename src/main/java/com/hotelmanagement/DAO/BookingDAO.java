@@ -2,9 +2,11 @@ package com.hotelmanagement.DAO;
 
 import com.hotelmanagement.config.HibernateUtil;
 import com.hotelmanagement.entity.Booking;
+
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class BookingDAO {
@@ -14,8 +16,17 @@ public class BookingDAO {
             Booking booking
     ) {
 
-        Transaction transaction =
-                null;
+        Transaction transaction = null;
+
+        // VALIDATION
+        if (booking == null) {
+
+            System.out.println(
+                    "\nInvalid Booking Data"
+            );
+
+            return;
+        }
 
         try (
                 Session session =
@@ -39,7 +50,9 @@ public class BookingDAO {
 
         } catch (Exception e) {
 
-            if (transaction != null) {
+            // SAFE ROLLBACK
+            if (transaction != null
+                    && transaction.isActive()) {
 
                 transaction.rollback();
             }
@@ -47,6 +60,8 @@ public class BookingDAO {
             System.out.println(
                     "\nError Saving Booking"
             );
+
+            e.printStackTrace();
         }
     }
 
@@ -70,8 +85,10 @@ public class BookingDAO {
         } catch (Exception e) {
 
             System.out.println(
-                    "\nBooking Not Found"
+                    "\nError Fetching Booking"
             );
+
+            e.printStackTrace();
 
             return null;
         }
@@ -98,7 +115,9 @@ public class BookingDAO {
                     "\nError Fetching Bookings"
             );
 
-            return null;
+            e.printStackTrace();
+
+            return new ArrayList<>();
         }
     }
 
@@ -107,8 +126,17 @@ public class BookingDAO {
             Booking booking
     ) {
 
-        Transaction transaction =
-                null;
+        Transaction transaction = null;
+
+        // VALIDATION
+        if (booking == null) {
+
+            System.out.println(
+                    "\nInvalid Booking Data"
+            );
+
+            return;
+        }
 
         try (
                 Session session =
@@ -132,7 +160,9 @@ public class BookingDAO {
 
         } catch (Exception e) {
 
-            if (transaction != null) {
+            // SAFE ROLLBACK
+            if (transaction != null
+                    && transaction.isActive()) {
 
                 transaction.rollback();
             }
@@ -140,6 +170,8 @@ public class BookingDAO {
             System.out.println(
                     "\nError Updating Booking"
             );
+
+            e.printStackTrace();
         }
     }
 
@@ -148,8 +180,7 @@ public class BookingDAO {
             int bookingId
     ) {
 
-        Transaction transaction =
-                null;
+        Transaction transaction = null;
 
         try (
                 Session session =
@@ -167,6 +198,7 @@ public class BookingDAO {
                             bookingId
                     );
 
+            // BOOKING FOUND
             if (booking != null) {
 
                 session.remove(
@@ -176,13 +208,21 @@ public class BookingDAO {
                 System.out.println(
                         "\nBooking Deleted Successfully"
                 );
+
+            } else {
+
+                System.out.println(
+                        "\nBooking Not Found"
+                );
             }
 
             transaction.commit();
 
         } catch (Exception e) {
 
-            if (transaction != null) {
+            // SAFE ROLLBACK
+            if (transaction != null
+                    && transaction.isActive()) {
 
                 transaction.rollback();
             }
@@ -190,6 +230,8 @@ public class BookingDAO {
             System.out.println(
                     "\nError Deleting Booking"
             );
+
+            e.printStackTrace();
         }
     }
 }

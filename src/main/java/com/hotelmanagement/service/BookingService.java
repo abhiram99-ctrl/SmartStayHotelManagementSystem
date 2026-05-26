@@ -21,7 +21,7 @@ public class BookingService {
 
         try {
 
-            // CHECK ROOM
+            // CHECK ROOM EXISTS
             Room room =
                     roomDAO.getRoomByNumber(
                             booking.getRoomNumber()
@@ -64,7 +64,7 @@ public class BookingService {
                     "\nRoom Booked Successfully"
             );
 
-            // SEND REAL EMAIL
+            // SEND EMAIL
             EmailService emailService =
                     new EmailService();
 
@@ -154,8 +154,33 @@ public class BookingService {
             int bookingId
     ) {
 
+        // CHECK BOOKING EXISTS
+        Booking booking =
+                bookingDAO.getBookingById(
+                        bookingId
+                );
+
+        // NO BOOKING FOUND
+        if (booking == null) {
+
+            System.out.println(
+                    "\nNo Booking Found"
+            );
+
+            return;
+        }
+
+        // DELETE BOOKING
         bookingDAO.deleteBooking(
                 bookingId
+        );
+
+        // MAKE ROOM AVAILABLE AGAIN
+        roomDAO.updateRoomAvailability(
+
+                booking.getRoomNumber(),
+
+                true
         );
 
         System.out.println(

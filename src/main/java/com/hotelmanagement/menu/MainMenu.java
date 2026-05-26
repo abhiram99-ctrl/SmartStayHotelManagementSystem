@@ -10,6 +10,9 @@ public class MainMenu {
     private final Scanner scanner =
             new Scanner(System.in);
 
+    private final UserController userController =
+            new UserController();
+
     // DISPLAY MAIN MENU
     public void displayMenu() {
 
@@ -58,15 +61,12 @@ public class MainMenu {
             int choice =
                     scanner.nextInt();
 
+            scanner.nextLine();
+
             switch (choice) {
 
                 // CUSTOMER REGISTER
                 case 1 -> {
-
-                    scanner.nextLine();
-
-                    UserController userController =
-                            new UserController();
 
                     System.out.print(
                             "\nEnter Name : "
@@ -75,12 +75,34 @@ public class MainMenu {
                     String name =
                             scanner.nextLine();
 
+                    // NAME VALIDATION
+                    if (!name.matches("[a-zA-Z ]+")) {
+
+                        System.out.println(
+                                "\nInvalid Name"
+                        );
+
+                        break;
+                    }
+
                     System.out.print(
                             "Enter Email : "
                     );
 
                     String email =
                             scanner.nextLine();
+
+                    // EMAIL VALIDATION
+                    if (!email.matches(
+                            "^[A-Za-z0-9+_.-]+@(.+)$"
+                    )) {
+
+                        System.out.println(
+                                "\nInvalid Email Format"
+                        );
+
+                        break;
+                    }
 
                     System.out.print(
                             "Enter Password : "
@@ -89,6 +111,16 @@ public class MainMenu {
                     String password =
                             scanner.nextLine();
 
+                    // PASSWORD VALIDATION
+                    if (password.length() < 4) {
+
+                        System.out.println(
+                                "\nPassword Too Short"
+                        );
+
+                        break;
+                    }
+
                     System.out.print(
                             "Enter Phone : "
                     );
@@ -96,18 +128,46 @@ public class MainMenu {
                     String phone =
                             scanner.nextLine();
 
-                    userController.registerCustomer(
-                            name,
-                            email,
-                            password,
+                    // PHONE VALIDATION
+                    if (!phone.matches("\\d{10}")) {
+
+                        System.out.println(
+                                "\nInvalid Phone Number"
+                        );
+
+                        break;
+                    }
+
+                    User user =
+                            new User();
+
+                    user.setName(
+                            name
+                    );
+
+                    user.setEmail(
+                            email
+                    );
+
+                    user.setPassword(
+                            password
+                    );
+
+                    user.setPhone(
                             phone
+                    );
+
+                    userController.registerUser(
+                            user
+                    );
+
+                    System.out.println(
+                            "\nUser Registered Successfully"
                     );
                 }
 
                 // CUSTOMER LOGIN
                 case 2 -> {
-
-                    scanner.nextLine();
 
                     System.out.print(
                             "\nEnter Email : "
@@ -123,16 +183,13 @@ public class MainMenu {
                     String password =
                             scanner.nextLine();
 
-                    UserController userController =
-                            new UserController();
-
                     boolean loginSuccess =
                             userController.loginUser(
+
                                     email,
                                     password
                             );
 
-                    // LOGIN SUCCESS
                     if (loginSuccess) {
 
                         // GET CUSTOMER DETAILS
@@ -160,7 +217,6 @@ public class MainMenu {
                             );
                         }
 
-                        // OPEN CUSTOMER MENU
                         CustomerMenu customerMenu =
                                 new CustomerMenu();
 
@@ -177,34 +233,30 @@ public class MainMenu {
                 // RECEPTIONIST LOGIN
                 case 3 -> {
 
-                    scanner.nextLine();
-
                     System.out.print(
-                            "\nEnter Receptionist Email : "
+                            "\nEnter Email : "
                     );
 
-                    String receptionistEmail =
+                    String email =
                             scanner.nextLine();
 
                     System.out.print(
                             "Enter Password : "
                     );
 
-                    String receptionistPassword =
+                    String password =
                             scanner.nextLine();
 
-                    // FIXED RECEPTIONIST LOGIN
-                    if (receptionistEmail.equals(
-                            "reception@smartstay.com")
-
-                            && receptionistPassword.equals(
-                            "reception123")) {
+                    if (email.equals(
+                            "reception@smartstay.com"
+                    ) && password.equals(
+                            "reception123"
+                    )) {
 
                         System.out.println(
                                 "\nReceptionist Login Successful"
                         );
 
-                        // OPEN RECEPTIONIST MENU
                         ReceptionistMenu receptionistMenu =
                                 new ReceptionistMenu();
 
@@ -221,34 +273,30 @@ public class MainMenu {
                 // ADMIN LOGIN
                 case 4 -> {
 
-                    scanner.nextLine();
-
                     System.out.print(
-                            "\nEnter Admin Email : "
+                            "\nEnter Email : "
                     );
 
-                    String adminEmail =
+                    String email =
                             scanner.nextLine();
 
                     System.out.print(
                             "Enter Password : "
                     );
 
-                    String adminPassword =
+                    String password =
                             scanner.nextLine();
 
-                    // FIXED ADMIN LOGIN
-                    if (adminEmail.equals(
-                            "admin@smartstay.com")
-
-                            && adminPassword.equals(
-                            "admin123")) {
+                    if (email.equals(
+                            "admin@smartstay.com"
+                    ) && password.equals(
+                            "admin123"
+                    )) {
 
                         System.out.println(
                                 "\nAdmin Login Successful"
                         );
 
-                        // OPEN ADMIN MENU
                         AdminMenu adminMenu =
                                 new AdminMenu();
 

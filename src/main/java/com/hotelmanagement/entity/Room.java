@@ -4,10 +4,12 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "rooms")
+
 public class Room {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+
     private int roomId;
 
     private String roomNumber;
@@ -18,47 +20,65 @@ public class Room {
 
     private boolean available;
 
-    // GETTERS
+    // GETTERS & SETTERS
 
     public int getRoomId() {
+
         return roomId;
     }
 
-    public String getRoomNumber() {
-        return roomNumber;
-    }
+    public void setRoomId(
+            int roomId
+    ) {
 
-    public String getRoomType() {
-        return roomType;
-    }
-
-    public double getPrice() {
-        return price;
-    }
-
-    public boolean isAvailable() {
-        return available;
-    }
-
-    // SETTERS
-
-    public void setRoomId(int roomId) {
         this.roomId = roomId;
     }
 
-    public void setRoomNumber(String roomNumber) {
+    public String getRoomNumber() {
+
+        return roomNumber;
+    }
+
+    public void setRoomNumber(
+            String roomNumber
+    ) {
+
         this.roomNumber = roomNumber;
     }
 
-    public void setRoomType(String roomType) {
+    public String getRoomType() {
+
+        return roomType;
+    }
+
+    public void setRoomType(
+            String roomType
+    ) {
+
         this.roomType = roomType;
     }
 
-    public void setPrice(double price) {
+    public double getPrice() {
+
+        return price;
+    }
+
+    public void setPrice(
+            double price
+    ) {
+
         this.price = price;
     }
 
-    public void setAvailable(boolean available) {
+    public boolean isAvailable() {
+
+        return available;
+    }
+
+    public void setAvailable(
+            boolean available
+    ) {
+
         this.available = available;
     }
 }
