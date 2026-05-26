@@ -2,36 +2,61 @@
 
 ## 📌 Project Overview
 
-SmartStay Hotel Management System is an enterprise-level console-based Java application developed using Java, Hibernate ORM, MySQL, Maven, and JavaMail API.
+SmartStay Hotel Management System is a console-based enterprise Java application developed to automate hotel operations such as customer registration, room booking, food ordering, payments, service requests, and hotel administration.
 
-The system automates hotel operations such as:
-
-* Customer Registration & Login
-* Room Booking Management
-* Payment Processing
-* Food Ordering
-* Room Service Requests
-* Customer Feedback
-* Admin Management
-* Receptionist Operations
-* Email Notifications
+The project is built using Java, Hibernate ORM, MySQL, Maven, JDBC, and JavaMail API following layered architecture principles.
 
 ---
 
-# 🚀 Technologies Used
+# 🚀 Features
 
-* Java
-* Hibernate ORM
-* MySQL
-* Maven
-* JDBC
-* JavaMail API
-* Git & GitHub
-* OOP Concepts
+## 👤 Customer Features
+- Customer Registration
+- Customer Login
+- Room Suggestions Based On Budget
+- Room Booking
+- Food Ordering
+- Payment Management
+- View Bookings
+- Cancel Booking
+- Room Service Requests
+- Feedback System
+- Email Notifications
 
 ---
 
-# 🏗️ Project Architecture
+## 🧑‍💼 Receptionist Features
+- Receptionist Login
+- View Rooms
+- View Bookings
+- Cancel Customer Bookings
+- View Customer Service Requests
+
+---
+
+## 👨‍💻 Admin Features
+- Admin Login
+- View All Users
+- Monitor Hotel Operations
+- Manage Rooms
+- View Feedbacks
+- View Service Requests
+
+---
+
+# 🛠 Technologies Used
+
+- Java
+- Hibernate ORM
+- MySQL
+- JDBC
+- Maven
+- JavaMail API
+- Git & GitHub
+
+---
+
+# 🗂 Project Architecture
 
 Menu Layer
 ↓
@@ -47,158 +72,106 @@ MySQL Database
 
 ---
 
-# ✨ Features
+# 📦 Packages Used
 
-## 👤 Customer Module
+## main
+Starts the application.
 
-* Customer Registration
-* Customer Login
-* Room Suggestions Based On Budget
-* Room Booking
-* Payment Management
-* Food Ordering
-* Feedback Submission
-* Room Service Requests
-* Cancel Booking
+## menu
+Handles console-based user interaction.
 
-## 🛎️ Receptionist Module
+## controller
+Controls request flow between menu and service layer.
 
-* Receptionist Login
-* View Rooms
-* View Bookings
-* Cancel Bookings
+## service
+Contains business logic.
 
-## 🛠️ Admin Module
+## DAO
+Handles database operations.
 
-* Admin Login
-* View All Users
-* View Rooms
-* View Audit Logs
-* Delete Users
-* View Revenue Reports
-* View Feedbacks
-* View Service Requests
+## entity
+Maps Java classes with database tables using Hibernate.
+
+## config
+Contains Hibernate configuration files.
+
+---
+
+# 📧 Email Functionality
+
+JavaMail API is used to send:
+- Booking Confirmation Emails
+- Food Bill Emails
+
+using Gmail SMTP server.
+
+---
+
+# ✅ Validations Implemented
+
+- Duplicate Room Booking Prevention
+- Room Availability Check
+- Invalid Booking Cancellation Prevention
+- Customer Input Validation
+- Duplicate Room Number Prevention
+
+---
+
+# 🗄 Database Tables
+
+- users
+- rooms
+- bookings
+- payments
+- feedback
+- service_requests
+- food_items
 
 ---
 
 # 🔐 Login Credentials
 
-## 👨‍💼 Admin Login
+## 👨‍💻 Admin Login
 
 Email:
-[admin@smartstay.com](mailto:admin@smartstay.com)
+admin@smartstay.com
 
 Password:
 admin123
 
 ---
 
-## 🛎️ Receptionist Login
+## 🧑‍💼 Receptionist Login
 
 Email:
-[reception@smartstay.com](mailto:reception@smartstay.com)
+reception@smartstay.com
 
 Password:
 reception123
 
 ---
 
-# 🏨 Room Booking Flow
+# ▶️ How To Run
 
-1. Customer Login
-2. Enter Budget
-3. System Suggests Available Rooms
-4. Customer Selects Room
-5. Booking Validation Checks:
-
-   * Room Exists
-   * Room Availability
-6. Booking Saved
-7. Email Notification Sent
-8. SMS Confirmation Displayed
+1. Clone Repository
+2. Open Project In IntelliJ IDEA
+3. Configure MySQL Database
+4. Update Hibernate Configuration
+5. Run HotelManagementApp.java
 
 ---
 
-# 📧 Email Notification
+# 📌 Project Highlights
 
-Booking confirmation emails are sent using:
-
-* JavaMail API
-* Gmail SMTP
-
----
-
-# 🗄️ Database Tables
-
-* users
-* rooms
-* bookings
-* payments
-* feedback
-* service_requests
-* food_items
-* audit_logs
-
----
-
-# ▶️ How To Run The Project
-
-## Step 1
-
-Clone Repository
-
-git clone https://github.com/abhiram99-ctrl/SmartStayHotelManagementSystem.git
-
----
-
-## Step 2
-
-Open Project In IntelliJ IDEA
-
----
-
-## Step 3
-
-Configure MySQL Database
-
-Database Name:
-hotel_management
-
----
-
-## Step 4
-
-Update Database Credentials In:
-
-hibernate.cfg.xml
-
----
-
-## Step 5
-
-Run:
-
-HotelManagementApp.java
-
----
-
-# 📌 GitHub Repository
-
-https://github.com/abhiram99-ctrl/SmartStayHotelManagementSystem
-
----
-
-# ✅ Project Status
-
-✔️ Completed Successfully
-✔️ Fully Functional
-✔️ Hibernate Integrated
-✔️ MySQL Connected
-✔️ GitHub Deployed
-✔️ Email Notification Working
+- Enterprise Java Architecture
+- Hibernate ORM Integration
+- MySQL Database Connectivity
+- JavaMail API Integration
+- Real-Time Booking Validation
+- Role-Based Access System
 
 ---
 
 # 👨‍💻 Developed By
-Rameshkumarsk
 
+Ramesh Kumar SK
